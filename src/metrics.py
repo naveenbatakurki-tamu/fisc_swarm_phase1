@@ -1,10 +1,13 @@
+# src/metrics.py
 import numpy as np
 import pandas as pd
+
 
 def rmse(a, b):
     a = np.asarray(a, dtype=float)
     b = np.asarray(b, dtype=float)
     return float(np.sqrt(np.mean((a - b) ** 2)))
+
 
 def normalize_velocity(target_df, sim_df):
     vel_ref = max(float(target_df["vx_target"].max()), 1e-9)
@@ -14,6 +17,7 @@ def normalize_velocity(target_df, sim_df):
         "u_s_norm": sim_df["u_s"].values / vel_ref,
     })
     return out, vel_ref
+
 
 def normalize_pressure(target_df, sim_df):
     p_min = float(target_df["p_target"].min())
@@ -25,6 +29,7 @@ def normalize_pressure(target_df, sim_df):
         "p_s_norm": sim_df["p_s"].values / p_ref,
     })
     return out, p_ref
+
 
 def summarize_metrics(target_df, sim_df):
     vel_df, vel_ref = normalize_velocity(target_df, sim_df)
@@ -41,6 +46,7 @@ def summarize_metrics(target_df, sim_df):
         "velocity_ref": vel_ref,
         "pressure_ref": prs_ref,
     }
+
 
 def centerline_metrics(target_df, sim_df, z_tol=0.26):
     merged = target_df.merge(
